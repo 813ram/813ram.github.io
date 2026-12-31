@@ -11,10 +11,15 @@
     img { display: block; width: min(100%, 280px); height: auto; margin: 0 auto 1.75rem; }
     h1 { margin: 0 0 1.5rem; font: 500 clamp(3rem, 5vw, 4.5rem) / 1.05 Georgia, serif; letter-spacing: -0.03em; }
     p { max-width: 34rem; margin: 0 auto 1rem; font-size: 1.2rem; line-height: 1.65; text-align: left; }
+    main { min-height: calc(100vh - 4.5rem); }
+    nav { height: 4.5rem; display: flex; align-items: center; justify-content: center; gap: 2rem; border-bottom: 1px solid #deded8; }
+    nav a { color: inherit; font-size: .95rem; font-weight: 500; text-decoration: none; }
+    nav a:hover, nav a:focus-visible, nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .35em; }
     @media (max-width: 640px) { main { display: block; padding: 40px 0; } img { width: min(100%, 300px); margin-bottom: 2.5rem; } }
     </style>
   </head>
   <body>
+    <nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="cv.html">CV</a><a href="research.html">Research</a></nav>
     <main>
       <img src="portrait-square.jpg" alt="Ryan Marin">
       <div>

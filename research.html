@@ -18,7 +18,8 @@
   .research-layout strong { font: 500 1.4rem / 1.25 Georgia, serif !important; }
   .research-layout hr { height: 1px !important; background: #deded8 !important; border: 0; margin: 1rem 0 !important; }
   .research-layout img { max-width: 100%; height: auto; }
-  .research-layout > div:nth-child(3) img { width: min(100%, 280px) !important; border-radius: 0 !important; }
+  .research-layout > div:nth-child(3) img { width: 100% !important; border-radius: 0 !important; }
+ .research-layout > div:nth-child(3) div:has(> img) { flex: 0 0 100% !important; width: 100%; }
   .research-layout > div:nth-child(3) div[style*="display: flex"] { flex-wrap: wrap; }
   .research-layout > div:nth-child(3) div[style*="flex: 0 0 auto"] { max-width: 100%; }
   .research-layout > div:nth-child(3) div[style*="flex: 1;"] { min-width: min(100%, 240px); }
@@ -75,7 +76,7 @@
   </strong>
   <hr style="height:2px; background:#444; border:none; margin-bottom: 10px;">
   <div style="display: flex; gap: 20px; align-items: flex-start;">
-    <div style="flex: 0 0 auto; text-align: center;">
+    <div style="; text-align: center;">
       <img src="TH3.png" alt="TH3" style="width: 400px; border-radius: 8px;"><br>
         <div style="margin-top: 5px; text-align: center;">
         Primary Advisor: Juan Maldacena<br>

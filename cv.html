@@ -1,30 +1,30 @@
-<link rel="stylesheet" href="style.css">
-
-<nav>
-  <a href="index.html">Home</a> |
-  <a href="cv.html">CV</a> |
-  <a href="research.html">Research</a> |
-  <a href="projects.html">Projects</a> |
-  <a href="contact.html">Contact</a>
-</nav>
-
-
-<div align="center">
-  <h1>Curriculum Vitae</h1>
-</div>
-
-<img src="penrosebanner.png" class="banner">
-
-<p align="center">
-  Download my CV 
-  <a href="cv.pdf" download style="color: rgba(255, 255, 255, 0.7); text-decoration: none; font-family: sans-serif; font-weight: bold;">
-    here
-  </a>
-</p>
-
-<hr style="height:3px; background:#000; border:none;">
-
-<iframe src="cv.pdf" width="75%" height="600px" style="display:block; margin:auto; border:none;">
-</iframe>
-
-<hr style="height:3px; background:#000; border:none;">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CV | Ryan Marin</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f6f5f1; color: #1c2932; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      nav { height: 4.5rem; display: flex; align-items: center; justify-content: center; gap: 2rem; border-bottom: 1px solid #deded8; }
+      nav a { color: inherit; font-size: .95rem; font-weight: 500; text-decoration: none; }
+      nav a:hover, nav a:focus-visible, nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .35em; }
+      main { width: min(900px, calc(100% - 48px)); margin: 0 auto; padding: 64px 0 80px; }
+      h1 { margin: 0 0 1.5rem; font: 500 clamp(3rem, 5vw, 4.5rem) / 1.05 Georgia, serif; letter-spacing: -.03em; }
+      p { font-size: 1.1rem; line-height: 1.65; }
+      main a { color: inherit; text-underline-offset: .2em; }
+      hr { border: 0; border-top: 1px solid #deded8; margin: 3rem 0 2rem; }
+      h2 { margin: 0 0 1rem; font: 500 1.65rem / 1.2 Georgia, serif; }
+      </style>
+  </head>
+  <body>
+    <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="cv.html" aria-current="page">CV</a><a href="research.html">Research</a></nav>
+    <main>
+      <h1>Curriculum Vitae</h1>
+      <p>Download my CV <a href="cv.pdf" download>here</a></p>
+      <hr>
+      <h2>Contact</h2>
+    <p>Email: ram222@cam.ac.uk<br>Phone: +1 (949)-370-0033</p>
+    <p><a href="https://www.linkedin.com/in/ryan-marin-6ba800171">LinkedIn</a> · <a href="https://inspirehep.net/authors/2853393">INSPIRE HEP</a></p></main>
+  </body>

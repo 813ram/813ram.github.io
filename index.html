@@ -1,89 +1,40 @@
-<link rel="stylesheet" href="style.css">
-
-<nav>
-  <a href="index.html">Home</a> |
-  <a href="cv.html">CV</a> |
-  <a href="research.html">Research</a> |
-  <a href="projects.html">Projects</a> |
-  <a href="contact.html">Contact</a>
-</nav>
-
-<img src="penrosenice.png" class="banner" style="margin-top: 17px;">
-
-<div class="main-content">
-  <img src="headshotgrad.jpg" alt="Ryan Marin" style="width: 280px;"> <!-- original ~200px * 1.4 = 280px -->
-  <div class="main-content-text">
-<div class="drum-container">
-  <div class="drum" id="drum">
-    <div class="drum-face">Hello!</div>
-    <div class="drum-face">¡Hola!</div>
-    <div class="drum-face">Bonjour!</div>
-    <div class="drum-face">Hallo!</div>
-  </div>
-</div>
-    <p>
-My name is Ryan Marin, and I am a recent physics graduate of Princeton University. I am soon to begin my PhD at Cambridge, Department of Applied Mathematics and Theoretical Physics.  
-<p>
-</p>
-My academic work broadly concerns questions in black holes, string theory, and quantum gravity, and I plan to extend this work with machine learning during my PhD. </p>
-<p>
-  If you would like to download my CV, skim my research and academic focus, or connect with me on academic platforms, please see the links at the top of this page.
-</p>
-</div>
-
-</div>
-<script>
-const greetings = [
-  "Hello!",                  // English
-  "你好!",                    // Chinese
-  "Bonjour!",                 // French
-  "Hallo!",                   // German
-  "नमस्ते!",                 // Hindi
-  "¡Hola!",                   // Spanish
-  "こんにちは!",             // Japanese
-  "Привет!",                  // Russian
-  "Ciao!",                    // Italian
-  "Χαίρετε!",                 // Greek
-  "مرحبا!",                   // Arabic
-  "Olá!",                     // Portuguese
-  "안녕하세요!",               // Korean
-  "Merhaba!",                 // Turkish
-  "Привіт!",                  // Ukrainian
-  "سلام!",                   // Persian
-  "שלום!",                   // Hebrew
-  "Hej!",                     // Swedish
-  "𒀀𒋾!"                      // Akkadian (symbolic)
-];
-
-
-
-const drum = document.getElementById('drum');
-const faces = document.querySelectorAll('.drum-face');
-const totalFaces = faces.length; // 4
-const angleStep = 360 / totalFaces;
-const radius = 40;
-
-faces.forEach((face, i) => {
-face.style.transform = `rotateX(${i * angleStep}deg) translateZ(${radius}px)`;
-});
-
-let currentGreetingIndex = 0;
-let currentRotation = 0;
-
-function cycleDrum() {
-  currentGreetingIndex = (currentGreetingIndex + 1) % greetings.length;
-  
-  const faceIndex = (currentRotation + 1) % totalFaces;
-  faces[faceIndex].innerText = greetings[currentGreetingIndex];
-  
-  currentRotation += 1;  // ✅ keep counting up forever
-  drum.style.transform = `rotateX(-${currentRotation * angleStep}deg)`;
-}
-
-setInterval(cycleDrum, 3500);
-</script>
-
-
-
-
-
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ryan Marin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #262626; color: #f6f5f1; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { width: min(680px, calc(100% - 48px)); min-height: 100vh; margin: 0 auto; padding: 40px 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .portrait { width: min(100%, 280px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; margin: 0 auto 1.75rem; } .portrait img { display: block; width: 100%; height: 100%; margin: 0; object-fit: cover; filter: brightness(0.85); transform: translateX(-4.5%) scale(1.1); }
+    h1 { margin: 0 0 1.5rem; font: 500 clamp(2.5rem, 4vw, 3.5rem) / 1.05 Georgia, serif; letter-spacing: -0.03em; }
+    p { max-width: 42rem; margin: 0 auto 1rem; font-size: 1.2rem; line-height: 1.65; text-align: left; }
+    nav { height: 4.5rem; display: flex; align-items: center; justify-content: center; gap: 2rem; border-bottom: 1px solid #deded8; }
+    nav a { color: inherit; font-size: .95rem; font-weight: 500; text-decoration: none; }
+    nav a:hover, nav a:focus-visible, nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .35em; }
+    @media (max-width: 640px) { main { display: block; padding: 40px 0; } img { width: min(100%, 300px); margin-bottom: 2.5rem; } }
+        h1 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 600; letter-spacing: -.04em; } p { text-align: center; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.15rem; line-height: 1.8; } main div > p:last-child { width: fit-content; border-top: 1px solid rgba(246,245,241,.35); padding-top: 1rem; }
+    body, h1, p { font-family: "Cormorant Garamond", serif; }
+    body { overflow-x: hidden; background: radial-gradient(circle at 17px 23px, rgba(225, 235, 255, .55) 0 1px, transparent 1.6px) 0 0 / 163px 141px repeat, radial-gradient(circle at 91px 67px, rgba(210, 221, 245, .38) 0 .8px, transparent 1.4px) 0 0 / 223px 179px repeat, radial-gradient(circle at 68px 36px, rgba(255, 240, 218, .68) 0 1.2px, transparent 1.8px) 0 0 / 317px 241px repeat, radial-gradient(circle at 124px 84px, rgba(222, 232, 255, .42) 0 .8px, transparent 1.4px) 0 0 / 197px 127px repeat, radial-gradient(ellipse at 50% 18%, #151824 0%, #090c15 45%, #05070d 100%); }
+    main { position: relative; isolation: isolate; }
+    main > :not(.horizon) { position: relative; z-index: 1; }
+    .horizon { position: relative; align-self: center; width: 0; height: 0; flex: 0 0 0; margin: 0 auto; pointer-events: none; }
+    .horizon::before { content: ""; position: absolute; z-index: 0; top: -14px; left: 50%; transform: translateX(-50%); width: 386vw; height: 193vw; border-radius: 50% 50% 0 0 / 100% 100% 0 0; border-top: 1px solid rgba(255, 218, 174, .8); background: linear-gradient(#030408 45%, rgba(3, 4, 8, 0)); }
+    .horizon::after { content: ""; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 386vw; height: 193vw; border-radius: 50% 50% 0 0 / 100% 100% 0 0; border-top: 14px solid rgba(240, 132, 70, .55); filter: blur(10px) drop-shadow(0 -6px 16px rgba(208, 92, 44, .4)); z-index: -1; }
+    main h1 { position: relative; top: 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="portrait"><img src="portrait-square.jpg" alt="Ryan Marin"></div>
+      <div class="horizon" aria-hidden="true"></div>
+      <div>
+        <h1>Ryan Marin</h1>
+      <p>PhD student at Cambridge DAMTP<br>black holes, quantum gravity, machine learning </p><p style="margin: 1.5rem auto 0; font-size: 1rem"><a style="color: inherit; text-underline-offset: .2em" href="research.html">Research</a> · <a style="color: inherit; text-underline-offset: .2em" href="cv.pdf" target="_blank" rel="noopener">CV</a> · <a style="color: inherit; text-underline-offset: .2em" href="https://www.linkedin.com/in/ryan-marin-6ba800171">LinkedIn</a> · <a style="color: inherit; text-underline-offset: .2em" href="https://inspirehep.net/authors/2853393">INSPIRE HEP</a></p>
+      </div>
+    </main>
+  </body>
+</html>

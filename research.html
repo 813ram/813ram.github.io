@@ -1,32 +1,71 @@
-<link rel="stylesheet" href="style.css">
+<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Ryan Marin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #53565a; color: #f6f5f1; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  nav { height: 4.5rem; display: flex; align-items: center; justify-content: center; gap: 2rem; border-bottom: 1px solid #deded8; }
+  nav a { color: inherit; font-size: .95rem; font-weight: 500; text-decoration: none; }
+  nav a:hover, nav a:focus-visible, nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .35em; }
+  h1 { width: min(1100px, calc(100% - 48px)); margin: 64px auto 1.5rem; text-align: left; font: 500 clamp(3rem, 5vw, 4.5rem) / 1.05 Georgia, serif; letter-spacing: -.03em; }
+  .banner { display: none !important; }
+  .research-layout { width: min(1100px, calc(100% - 48px)); margin: 0 auto 80px; display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 3rem; align-items: start; }
+  .research-layout > div:first-child { margin: 0 !important; text-align: left !important; min-width: 0; }
+  .research-layout > div:nth-child(2) { display: none; }
+  .research-layout > div:nth-child(3) { max-height: none !important; overflow: visible !important; padding: 0 !important; min-width: 0; }
+  .research-layout p { font-size: 1.05rem; line-height: 1.65; }
+  .research-layout a { color: inherit; text-underline-offset: .3em; text-decoration-skip-ink: none; text-decoration-thickness: 1px; text-decoration-color: rgba(255, 255, 255, .55); }
+  .research-layout strong { font: 500 1.4rem / 1.25 Georgia, serif !important; }
+  .research-layout hr { height: 1px !important; background: #deded8 !important; border: 0; margin: 1rem 0 !important; }
+  .research-layout img { max-width: 100%; height: auto; }
+  .research-layout > div:nth-child(3) img { width: 100% !important; border-radius: 0 !important; }
+ .research-layout > div:nth-child(3) div:has(> img) { flex: 0 0 100% !important; width: 100%; }
+  .research-layout > div:nth-child(3) div[style*="display: flex"] { flex-wrap: wrap; }
+  .research-layout > div:nth-child(3) div[style*="flex: 0 0 auto"] { max-width: 100%; }
+  .research-layout > div:nth-child(3) div[style*="flex: 1;"] { min-width: min(100%, 240px); }
+  .abstract-container { line-height: 1.65 !important; }
+  button { border: 1px solid #aeb5b7; background: transparent; color: inherit; padding: .25rem .7rem; cursor: pointer; }
+  @media (max-width: 800px) { .research-layout { grid-template-columns: 1fr; gap: 3rem; } }
+@media (min-width: 801px) and (min-height: 480px) { body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; } .research-layout { flex: 1 1 0; min-height: 0; margin-bottom: 0; grid-template-rows: minmax(0, 1fr); } .research-layout > div:first-child { min-height: 0; overflow-y: auto; padding-bottom: 24px; } .research-layout > div:nth-child(3) { min-height: 0; height: 100%; overflow-y: auto !important; padding: 0 12px 24px 0 !important; overscroll-behavior: contain; } }
+body { overflow-x: hidden; background: radial-gradient(circle at 17px 23px, rgba(225, 235, 255, .55) 0 1px, transparent 1.6px) 0 0 / 163px 141px repeat, radial-gradient(circle at 91px 67px, rgba(210, 221, 245, .38) 0 .8px, transparent 1.4px) 0 0 / 223px 179px repeat, radial-gradient(circle at 68px 36px, rgba(255, 240, 218, .68) 0 1.2px, transparent 1.8px) 0 0 / 317px 241px repeat, radial-gradient(circle at 124px 84px, rgba(222, 232, 255, .42) 0 .8px, transparent 1.4px) 0 0 / 197px 127px repeat, radial-gradient(ellipse at 50% 18%, #151824 0%, #090c15 45%, #05070d 100%); }
+body, h1, p, .research-layout strong, a, button { font-family: "Cormorant Garamond", serif !important; }
+ body { height: auto; min-height: 100vh; display: block; overflow-y: auto; }
+ .research-layout { display: grid; grid-template-columns: 1fr; grid-template-rows: auto; gap: 3rem; flex: none; margin-bottom: 80px; }
+ .research-layout > div:first-child { overflow: visible; padding-bottom: 0; }
+ .research-layout > div:first-child { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: 3rem; align-items: start; grid-template-rows: auto auto 1fr; }
+ .research-layout > div:first-child img { grid-column: 1; grid-row: 1 / span 3; width: 100%; }
+ .research-layout > div:first-child h2, .research-layout > div:first-child p { grid-column: 2; }
+ .research-layout > div:first-child p { margin: 0 0 1rem !important; }
+ .research-layout h2 { font: 500 1.6rem / 1.1 "Cormorant Garamond", serif; margin: 0 0 1rem; }
+ .research-layout > div:nth-child(3) { max-width: 800px; width: 100%; margin-inline: auto; height: auto; overflow-y: visible !important; padding: 0 !important; }
+ .research-layout > div:nth-child(3) > h2 { border-top: 1px solid rgba(225, 235, 255, .35); padding-top: 1.5rem; }
+ .research-layout strong a { text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .55); padding-bottom: .13em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+ @media (max-width: 700px) { .research-layout > div:first-child { grid-template-columns: 1fr; } .research-layout > div:first-child img { grid-column: 1; grid-row: auto; margin-bottom: 1.5rem; } .research-layout > div:first-child h2, .research-layout > div:first-child p { grid-column: 1; } }
+button[onclick="toggleAbstract(this)"] { display: block; margin: .15rem auto 0; border: 0; padding: .15rem .5rem; font-family: sans-serif !important; font-size: 1.25rem; line-height: 1; transform: scaleX(1.6); } .research-layout > div:nth-child(3) img { filter: invert(1) hue-rotate(180deg) contrast(1.1) brightness(2); mix-blend-mode: screen; } </style>
 
 <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
 <script id="MathJax-script" async
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
 
-<nav>
-  <a href="index.html">Home</a> |
-  <a href="cv.html">CV</a> |
-  <a href="research.html">Research</a> |
-  <a href="projects.html">Projects</a> |
-  <a href="contact.html">Contact</a>
-</nav>
+<div style="width: min(1100px, calc(100% - 48px)); margin: 32px auto 0;"><a href="index.html" style="color: inherit; text-underline-offset: .2em; font-size: 1rem;">&larr; Back to home</a></div>
 
 <div align="center">
   <h1>Research</h1>
 </div>
 
 <img src="penrosebanner.png" class="banner" alt="Research Banner" style="display: block; margin: auto; width: 100%; max-height: 200px; object-fit: cover;">
-<div style="display: flex; max-width: 1200px; margin: 20px auto; gap: 20px; align-items: flex-start;">
+<div class="research-layout">
   
   <div style="flex: 1; text-align: center; margin-right: 12px; margin-top: 30px;">
     <img src="me_malda.jpg" style="width: 100%; max-width: 375px;" alt="Ryan Marin">
+   <h2>Research interests</h2>
     <p style="margin-top: 10px; text-align: left;">
-      Within the domain of high energy theoretical physics, I am particularly interested in questions which pertain quantum gravity, black holes, and related fundamental descriptions of spacetime. I have researched these questions in the context of semiclassical thermodynamics, string theory, and low-dimensional quantum gravity.
+      My undergraduate research has largely focused on black holes, where I've sought to understand them in numerous regimes, such as their semiclassical thermodynamics, stringy effects, and connections to wormholes in low-dimensional quantum gravity.
     </p>
     <p style="text-align: left;">
-      I am excited to direct my academic focus in the future toward furthering our understanding of gravity and quantum information theory, ideally seeking to contribute to the unification process as a whole.
+      I am currently working to understand how the existence of black holes constrains landscape of consistent theories of quantum gravity. I am also interested in the development of new methods in physics which might come from advancements in AI.
     </p>
   </div>
 
@@ -41,30 +80,29 @@
 </div>
 
   <!-- RIGHT SIDE (SCROLLABLE RESEARCH LIST) -->
-<div style="flex: 2; max-height: 600px; overflow-y: auto; padding-right: 10px;">
-    
+<div tabindex="0" role="region" aria-label="Research entries" style="flex: 2; max-height: 600px; overflow-y: auto; padding-right: 10px;">
+  <h2>Selected papers</h2>
 <div style="flex: 2; display: flex; flex-direction: column; gap: 30px;">
 
 <!-- TH3 -->
 <div>
   <strong style="font-size: 1.2em; display: block; margin-bottom: 5px;">
     Nonfactorization in \( \mathrm{AdS_2} \) Quantum Gravity
+   
   </strong>
   <hr style="height:2px; background:#444; border:none; margin-bottom: 10px;">
   <div style="display: flex; gap: 20px; align-items: flex-start;">
-    <div style="flex: 0 0 auto; text-align: center;">
+    <div style="; text-align: center;">
       <img src="TH3.png" alt="TH3" style="width: 400px; border-radius: 8px;"><br>
         <div style="margin-top: 5px; text-align: center;">
-        Primary Advisor: Juan Maldacena<br>
-        Secondary Advisor: Simone Giombi<br>
-        <a href="MARIN THESIS FINAL.pdf">View Full Paper</a>
+        Primary Advisor: Juan Maldacena · Secondary Advisor: Simone Giombi · <a href="MARIN THESIS FINAL.pdf">PDF</a>
       </div>
     </div>
     <div style="flex: 1;">
-      <div class="abstract-container" style="max-height: 14em; overflow: hidden; line-height: 1.2em;">
+      <div class="abstract-container" style="max-height: 6.6em; overflow: hidden; line-height: 1.2em;">
         We study the phenomenon of nonfactorization in \( 1+1 \) dimensional quantum gravity through the lens of Jackiw-Teitelboim (JT) gravity and its dual construction as an \( \mathrm{SL}(2,\mathbb{R})^+ \) BF theory. After constructing the classical and quantum Hilbert space, we derive the Schwarzian boundary dynamics, interpreting their residual symmetries as underpinning boundary entanglement and nonfactorization. From the Euclidean path integral perspective, we note how nonfactorization manifests as contributions from connected bulk moduli to the topological expansion. In Lorentzian signature, we analyze nonfactorization via entanglement in the Thermofield Double state \( \ket{\mathrm{TFD}(\beta)} \) and discuss further the restrictions Lorentzian physics may impose on valid bulk moduli. Acknowledging these limitations, we outline a construction of the Saad–Shenker–Stanford matrix integral which realizes Euclidean JT gravity as dual to a nonperturbative, ensemble-averaged boundary theory. To clarify the role of the ensemble in resolving the chaotic dynamics of JT gravity, we develop a fine-grained construction of the JT path integral which incorporates the full spectra of Schwarzian dynamics. Our discussion refines the multiple mechanisms of chaos in JT gravity, though we stress the need for further nonperturbative developments to clarify the relationships between JT gravity, ensemble averaging, and quantum complexity.
       </div>
-      <button onclick="toggleAbstract(this)">v</button>
+      <button onclick="toggleAbstract(this)" aria-label="Toggle abstract">∨</button>
     </div>
   </div>
 </div>
@@ -79,16 +117,14 @@
     <div style="flex: 0 0 auto; text-align: center;">
       <img src="JP2.png" alt="JP2" style="width: 400px; border-radius: 8px;"><br>
       <div style="margin-top: 5px; text-align: center;">
-      Primary Advisor: Nissan Itzhaki<br>
-      Secondary Advisor: Simone Giombi<br>
-      <a href="RyanMarinSpring24JP.pdf">View Full Paper</a>
+      Primary Advisor: Nissan Itzhaki · Secondary Advisor: Simone Giombi · <a href="RyanMarinSpring24JP.pdf">PDF</a>
       </div>
     </div>
     <div style="flex: 1;">
-      <div class="abstract-container" style="max-height: 14em; overflow: hidden; line-height: 1.2em;">
+      <div class="abstract-container" style="max-height: 6.6em; overflow: hidden; line-height: 1.2em;">
         String theory has provided a powerful framework for uniting quantum gravity and semiclassical black hole thermodynamics. In this paper, we begin with the origins of the black hole information paradox in the semiclassical regime, analyzing Hawking and Bekenstein's calculation of the entropy of a black hole via quantum field theoretic techniques. We then trace the development of string theory, first through Kaluza-Klein mechanism and progressing through the computation of scattering amplitudes, eventually reaching the Horowitz-Polchinski correspondence. The final goal of this outline is to reach an understanding of the critical physics between the string and black hole scales, interpolating between self-gravitating string solutions and quantum-corrected black holes. A key result is the derivation of the Bekenstein-Hawking entropy formula from the stretched horizon and string microstate counting; we show an agreement in entropy to order unity between string states and black hole states. Particularly, we review a recent work by Chen, Maldacena, and Witten, which derives an explicit, quasi-analytic solution in a supersymmetric regime for 3 noncompact dimensions. This solution matches the black hole entropy to leading order with a cubic correction term and is valid at scales up to small deviations from the Hagedorn radius.
       </div>
-      <button onclick="toggleAbstract(this)">v</button>
+      <button onclick="toggleAbstract(this)" aria-label="Toggle abstract">∨</button>
     </div>
   </div>
 </div>
@@ -103,19 +139,17 @@
     <div style="flex: 0 0 auto; text-align: center;">
       <img src="JP1.png" alt="JP1" style="width: 400px; border-radius: 8px;"><br>
       <div style="margin-top: 5px; text-align: center;">
-        Primary Advisor: Mihalis Dafermos<br>
-        Secondary Advisor: Frans Pretorius<br>
-        <a href="RyanMarinFall23JP.pdf">View Full Paper</a> |
-        <a href="2411.17938.pdf">View ArXiv (preprint)</a>
+        Primary Advisor: Mihalis Dafermos · Secondary Advisor: Frans Pretorius ·
+        <a href="2411.17938.pdf">View ArXiv (preprint)</a> · <a href="RyanMarinFall23JP.pdf">PDF</a>
       </div>
     </div>
     <div style="flex: 1;">
-      <div class="abstract-container" style="max-height: 14em; overflow: hidden; line-height: 1.2em;">
+      <div class="abstract-container" style="max-height: 6.6em; overflow: hidden; line-height: 1.2em;">
         In this work we extend the proof of Ryan Unger and Christoph Kehle's 2022 work, "Gravitational collapse to extremal black holes and the third law of black hole thermodynamics", to construct examples of black hole formation from regular, one-ended asymptotically flat Cauchy data for the Einstein–Maxwell-charged scalar field system in maximally-symmetric 3+1 dimensional spacetime which are exactly isometric to \( dS_{4}/AdS_{4} \) Reissner Nördstrom black holes after a finite advanced time along the event horizon. Furthermore, the apparent horizon coincides with that of a vacuum at finite advanced time.
 
         This paper exists as an extension of the aforementioned work done by Unger and Kehle which disproves the "third law of black hole thermodynamics" originally posed by Hawking and Bardeen's "The Four Laws of Black Hole Mechanics". We begin with a brief introduction to the history of black hole thermodynamics, tracing the lineage of the third law of black hole thermodynamics up to Kehle & Unger's 2022 work; the basepoint for our extension to \( dS/AdS \) spacetime. We adapt the machinery from Kehle and Unger to Schwarzschild and Reissner-Nördstrom solutions in \( dS \), \( AdS \) space. Then, we study the relevant manifold gluing theory and reprove necessary gluing theorems in \( dS_{4} \) & \( AdS_{4} \). Finally, we provide analysis of the third law of black hole thermodynamics in these maximally symmetric spacetimes.
       </div>
-      <button onclick="toggleAbstract(this)">v</button>
+      <button onclick="toggleAbstract(this)" aria-label="Toggle abstract">∨</button>
     </div>
   </div>
 </div>
@@ -129,16 +163,15 @@
     <div style="flex: 0 0 auto; text-align: center;">
       <img src="457p.png" alt="457 photo" style="width: 400px; border-radius: 8px;"><br>
       <div style="margin-top: 5px; text-align: center;">
-        MAT457: Algebraic Geometry Final Paper<br>
-        Professor: Bhargav Bhatt<br>
-        <a href="457f.pdf">View Full Paper</a>
+        MAT457: Algebraic Geometry Final Paper ·
+        Professor: Bhargav Bhatt · <a href="457f.pdf">PDF</a>
       </div>
     </div>
     <div style="flex: 1;">
-      <div class="abstract-container" style="max-height: 14em; overflow: hidden; line-height: 1.2em;">
+      <div class="abstract-container" style="max-height: 6.6em; overflow: hidden; line-height: 1.2em;">
         The goal of this paper is to provide a succinct overview of the Hitchin map as well as its usage in demonstrating a physics-based instantiation of the Geometric Langlands Conjecture. The first half of this paper seeks to introduce the relevant mathematical machinery necessary to understand the Hitchin map in its original form. This analysis also includes a discussion on the integrability of the map, as well as its fibrations and associated spectral curves. The second half of this paper is dedicated to understanding the Hitchin map's presence under a particular “twisting” of \( \mathcal{N} = 4 \) Supersymmetric Yang-Mills (SYM) theory. We discuss the process of compactification and “GL-twisting”. from which the Hitchin map arises naturally in Super Yang-Mills with the goal of appreciating it as a mathematical bridge between Montonen-Olive \( \mathcal{S} \)-duality and the Geometric Langlands conjecture.
       </div>
-      <button onclick="toggleAbstract(this)">v</button>
+      <button onclick="toggleAbstract(this)" aria-label="Toggle abstract">∨</button>
     </div>
   </div>
 </div>
@@ -149,13 +182,13 @@
 function toggleAbstract(button) {
   const container = button.previousElementSibling;
   if (container.style.maxHeight === 'none') {
-    container.style.maxHeight = '14em';
+    container.style.maxHeight = '6.6em';
     container.style.overflow = 'hidden';
-    button.innerText = 'v';
+    button.innerText = '∨';
   } else {
     container.style.maxHeight = 'none';
     container.style.overflow = 'visible';
-    button.innerText = '^';
+    button.innerText = '∧';
   }
 }
 </script>

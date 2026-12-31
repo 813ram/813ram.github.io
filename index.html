@@ -1,89 +1,27 @@
-<link rel="stylesheet" href="style.css">
-
-<nav>
-  <a href="index.html">Home</a> |
-  <a href="cv.html">CV</a> |
-  <a href="research.html">Research</a> |
-  <a href="projects.html">Projects</a> |
-  <a href="contact.html">Contact</a>
-</nav>
-
-<img src="penrosenice.png" class="banner" style="margin-top: 17px;">
-
-<div class="main-content">
-  <img src="headshotgrad.jpg" alt="Ryan Marin" style="width: 280px;"> <!-- original ~200px * 1.4 = 280px -->
-  <div class="main-content-text">
-<div class="drum-container">
-  <div class="drum" id="drum">
-    <div class="drum-face">Hello!</div>
-    <div class="drum-face">¡Hola!</div>
-    <div class="drum-face">Bonjour!</div>
-    <div class="drum-face">Hallo!</div>
-  </div>
-</div>
-    <p>
-My name is Ryan Marin, and I am a recent physics graduate of Princeton University. I am soon to begin my PhD at Cambridge, Department of Applied Mathematics and Theoretical Physics.  
-<p>
-</p>
-My academic work broadly concerns questions in black holes, string theory, and quantum gravity, and I plan to extend this work with machine learning during my PhD. </p>
-<p>
-  If you would like to download my CV, skim my research and academic focus, or connect with me on academic platforms, please see the links at the top of this page.
-</p>
-</div>
-
-</div>
-<script>
-const greetings = [
-  "Hello!",                  // English
-  "你好!",                    // Chinese
-  "Bonjour!",                 // French
-  "Hallo!",                   // German
-  "नमस्ते!",                 // Hindi
-  "¡Hola!",                   // Spanish
-  "こんにちは!",             // Japanese
-  "Привет!",                  // Russian
-  "Ciao!",                    // Italian
-  "Χαίρετε!",                 // Greek
-  "مرحبا!",                   // Arabic
-  "Olá!",                     // Portuguese
-  "안녕하세요!",               // Korean
-  "Merhaba!",                 // Turkish
-  "Привіт!",                  // Ukrainian
-  "سلام!",                   // Persian
-  "שלום!",                   // Hebrew
-  "Hej!",                     // Swedish
-  "𒀀𒋾!"                      // Akkadian (symbolic)
-];
-
-
-
-const drum = document.getElementById('drum');
-const faces = document.querySelectorAll('.drum-face');
-const totalFaces = faces.length; // 4
-const angleStep = 360 / totalFaces;
-const radius = 40;
-
-faces.forEach((face, i) => {
-face.style.transform = `rotateX(${i * angleStep}deg) translateZ(${radius}px)`;
-});
-
-let currentGreetingIndex = 0;
-let currentRotation = 0;
-
-function cycleDrum() {
-  currentGreetingIndex = (currentGreetingIndex + 1) % greetings.length;
-  
-  const faceIndex = (currentRotation + 1) % totalFaces;
-  faces[faceIndex].innerText = greetings[currentGreetingIndex];
-  
-  currentRotation += 1;  // ✅ keep counting up forever
-  drum.style.transform = `rotateX(-${currentRotation * angleStep}deg)`;
-}
-
-setInterval(cycleDrum, 3500);
-</script>
-
-
-
-
-
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ryan Marin</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f5f1; color: #1c2932; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { width: min(680px, calc(100% - 48px)); min-height: 100vh; margin: 0 auto; padding: 40px 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    img { display: block; width: min(100%, 280px); height: auto; margin: 0 auto 1.75rem; }
+    h1 { margin: 0 0 1.5rem; font: 500 clamp(3rem, 5vw, 4.5rem) / 1.05 Georgia, serif; letter-spacing: -0.03em; }
+    p { max-width: 38rem; margin: 0 0 1rem; font-size: 1.07rem; line-height: 1.7; }
+    @media (max-width: 640px) { main { display: block; padding: 40px 0; } img { width: min(100%, 300px); margin-bottom: 2.5rem; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="headshotgrad.jpg" alt="Ryan Marin">
+      <div>
+        <h1>Ryan Marin</h1>
+      <p>My name is Ryan Marin, and I am a recent physics graduate of Princeton University. I am soon to begin my PhD at Cambridge, Department of Applied Mathematics and Theoretical Physics.</p>
+      <p>My academic work broadly concerns questions in black holes, string theory, and quantum gravity, and I plan to extend this work with machine learning during my PhD.</p>
+      </div>
+    </main>
+  </body>
+</html>

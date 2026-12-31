@@ -30,6 +30,18 @@
 @media (min-width: 801px) and (min-height: 480px) { body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; } .research-layout { flex: 1 1 0; min-height: 0; margin-bottom: 0; grid-template-rows: minmax(0, 1fr); } .research-layout > div:first-child { min-height: 0; overflow-y: auto; padding-bottom: 24px; } .research-layout > div:nth-child(3) { min-height: 0; height: 100%; overflow-y: auto !important; padding: 0 12px 24px 0 !important; overscroll-behavior: contain; } }
 body { overflow-x: hidden; background: radial-gradient(circle at 17px 23px, rgba(225, 235, 255, .55) 0 1px, transparent 1.6px) 0 0 / 163px 141px repeat, radial-gradient(circle at 91px 67px, rgba(210, 221, 245, .38) 0 .8px, transparent 1.4px) 0 0 / 223px 179px repeat, radial-gradient(circle at 68px 36px, rgba(255, 240, 218, .68) 0 1.2px, transparent 1.8px) 0 0 / 317px 241px repeat, radial-gradient(circle at 124px 84px, rgba(222, 232, 255, .42) 0 .8px, transparent 1.4px) 0 0 / 197px 127px repeat, radial-gradient(ellipse at 50% 18%, #151824 0%, #090c15 45%, #05070d 100%); }
 body, h1, p, .research-layout strong, a, button { font-family: "Cormorant Garamond", serif !important; }
+ body { height: auto; min-height: 100vh; display: block; overflow-y: auto; }
+ .research-layout { display: grid; grid-template-columns: 1fr; grid-template-rows: auto; gap: 3rem; flex: none; margin-bottom: 80px; }
+ .research-layout > div:first-child { overflow: visible; padding-bottom: 0; }
+ .research-layout > div:first-child { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: 3rem; align-items: start; grid-template-rows: auto auto 1fr; }
+ .research-layout > div:first-child img { grid-column: 1; grid-row: 1 / span 3; width: 100%; }
+ .research-layout > div:first-child h2, .research-layout > div:first-child p { grid-column: 2; }
+ .research-layout > div:first-child p { margin: 0 0 1rem !important; }
+ .research-layout h2 { font: 500 1.6rem / 1.1 "Cormorant Garamond", serif; margin: 0 0 1rem; }
+ .research-layout > div:nth-child(3) { max-width: 800px; height: auto; overflow-y: visible !important; padding: 0 !important; }
+ .research-layout > div:nth-child(3) > h2 { border-top: 1px solid rgba(225, 235, 255, .35); padding-top: 1.5rem; }
+ .research-layout strong a { text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .55); padding-bottom: .13em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+ @media (max-width: 700px) { .research-layout > div:first-child { grid-template-columns: 1fr; } .research-layout > div:first-child img { grid-column: 1; grid-row: auto; margin-bottom: 1.5rem; } .research-layout > div:first-child h2, .research-layout > div:first-child p { grid-column: 1; } }
 </style>
 
 <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
@@ -48,6 +60,7 @@ body, h1, p, .research-layout strong, a, button { font-family: "Cormorant Garamo
   
   <div style="flex: 1; text-align: center; margin-right: 12px; margin-top: 30px;">
     <img src="me_malda.jpg" style="width: 100%; max-width: 375px;" alt="Ryan Marin">
+   <h2>Research interests</h2>
     <p style="margin-top: 10px; text-align: left;">
       My undergraduate research has largely focused on black holes, where I've sought to understand them in numerous regimes, such as their semiclassical thermodynamics, stringy effects, and connections to wormholes in low-dimensional quantum gravity.
     </p>
@@ -68,7 +81,7 @@ body, h1, p, .research-layout strong, a, button { font-family: "Cormorant Garamo
 
   <!-- RIGHT SIDE (SCROLLABLE RESEARCH LIST) -->
 <div tabindex="0" role="region" aria-label="Research entries" style="flex: 2; max-height: 600px; overflow-y: auto; padding-right: 10px;">
-    
+  <h2>Selected papers</h2>
 <div style="flex: 2; display: flex; flex-direction: column; gap: 30px;">
 
 <!-- TH3 -->

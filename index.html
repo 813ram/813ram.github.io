@@ -18,11 +18,17 @@
     @media (max-width: 640px) { main { display: block; padding: 40px 0; } img { width: min(100%, 300px); margin-bottom: 2.5rem; } }
         h1 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 600; letter-spacing: -.04em; } p { text-align: center; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.15rem; line-height: 1.8; } main div > p:last-child { width: fit-content; border-top: 1px solid rgba(246,245,241,.35); padding-top: 1rem; }
     body, h1, p { font-family: "Cormorant Garamond", serif; }
+    body { overflow-x: hidden; background: radial-gradient(ellipse at 50% 18%, #30303a 0%, #1d202b 45%, #13151d 100%); }
+    main { position: relative; isolation: isolate; }
+    main > :not(.horizon) { position: relative; z-index: 1; }
+    .horizon { position: relative; align-self: center; width: 0; height: 0; flex: 0 0 0; margin: 0 auto; pointer-events: none; }
+    .horizon::before { content: ""; position: absolute; z-index: 0; top: -14px; left: 50%; transform: translateX(-50%); width: 145vw; height: 220px; border-radius: 50% 50% 0 0 / 140px 140px 0 0; border-top: 1px solid rgba(242, 190, 145, .65); background: linear-gradient(#0c0d13 45%, rgba(12, 13, 19, 0)); box-shadow: 0 -2px 6px rgba(232, 166, 113, .35), 0 -16px 40px rgba(211, 134, 90, .16); }
   </style>
   </head>
   <body>
     <main>
       <div class="portrait"><img src="portrait-square.jpg" alt="Ryan Marin"></div>
+      <div class="horizon" aria-hidden="true"></div>
       <div>
         <h1>Ryan Marin</h1>
       <p>PhD student at Cambridge DAMTP<br>black holes, quantum gravity, machine learning </p><p style="margin: 1.5rem auto 0; font-size: 1rem"><a style="color: inherit; text-underline-offset: .2em" href="research.html">Research</a> · <a style="color: inherit; text-underline-offset: .2em" href="cv.pdf" target="_blank" rel="noopener">CV</a> · <a style="color: inherit; text-underline-offset: .2em" href="https://www.linkedin.com/in/ryan-marin-6ba800171">LinkedIn</a> · <a style="color: inherit; text-underline-offset: .2em" href="https://inspirehep.net/authors/2853393">INSPIRE HEP</a></p>

@@ -22,8 +22,8 @@
     main { position: relative; isolation: isolate; }
     main > :not(.horizon) { position: relative; z-index: 1; }
     .horizon { position: relative; align-self: center; width: 0; height: 0; flex: 0 0 0; margin: 0 auto; pointer-events: none; }
-    .horizon::before { content: ""; position: absolute; z-index: 0; top: -14px; left: 50%; transform: translateX(-50%); width: 90vw; height: min(260px, 45vw); border-radius: 50% 50% 0 0 / 100% 100% 0 0; border-top: 1px solid rgba(242, 190, 145, .65); background: linear-gradient(#030408 45%, rgba(3, 4, 8, 0)); }
-    .horizon::after { content: ""; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 90vw; height: min(260px, 45vw); border-radius: 50% 50% 0 0 / 100% 100% 0 0; border-top: 6px solid rgba(232, 166, 113, .3); filter: blur(12px); }
+    .horizon::before { content: ""; position: absolute; z-index: 0; top: -14px; left: 50%; transform: translateX(-50%); width: 200vw; height: 100vw; border-radius: 50% 50% 0 0 / 100% 100% 0 0; border-top: 1px solid rgba(242, 190, 145, .65); background: linear-gradient(#030408 45%, rgba(3, 4, 8, 0)); }
+    .horizon::after { content: ""; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 200vw; height: 100vw; border-radius: 50% 50% 0 0 / 100% 100% 0 0; border-top: 6px solid rgba(232, 166, 113, .3); filter: blur(12px); }
   </style>
   </head>
   <body>
